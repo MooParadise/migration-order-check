@@ -34,3 +34,12 @@ def test_dynamic_creation_target(tmp_path):
     result = check(tmp_path)
     assert result.status == 2
     assert "明确的表名" in result.issues[0].message
+
+
+def test_order_advice_distinguishes_deployed_databases():
+    from pathlib import Path
+
+    demo = Path(__file__).resolve().parents[1] / "examples" / "before"
+    page = render(check(demo))
+    assert "已部署的数据库应另写纠正迁移" in page
+    assert "第 13 行" in page
