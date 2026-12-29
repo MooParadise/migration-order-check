@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>迁移顺序检查 · $status</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f8;color:#172d3f;font:15px/1.6 "Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+main{width:min(1120px,93%);margin:30px auto}
+nav,header,summary,.labels{display:flex;align-items:center;gap:16px}
+nav{font-weight:700;margin:0 0 23px;letter-spacing:.1px}
+nav svg{width:36px}
+nav span{margin-left:auto;color:#526676;font-weight:400}
+header{background:#102c3e;border-radius:18px;padding:29px 34px;color:white;justify-content:space-between;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:29px;letter-spacing:1px}h2{font-size:18px}
+header p{color:#a1e5d8;font:12px monospace;letter-spacing:2px}
+dl{margin:0;display:flex;gap:38px}dt{color:#c7d6e0;font-size:13px}dd{margin:0;font:30px/1.35 monospace}
+.warn dl div:last-child{color:#ffb88e}.ok dl div:last-child{color:#86e1c6}
+article{margin:18px 0;background:#fff3e8;color:#873810;border:1px solid #f4c6a2;padding:17px 22px;border-radius:13px;overflow-wrap:anywhere}
+article b{font: bold 12px monospace;letter-spacing:1px;background:#9e421a;color:white;padding:4px 8px;border-radius:5px;margin-right:12px}
+strong,summary,li{overflow-wrap:anywhere}code{display:block;font:13px/1.65 monospace;overflow-wrap:anywhere;margin-top:9px}
+section{display:grid;grid-template-columns:1.45fr 1fr;gap:18px;margin-top:18px}
+aside{background:white;border:1px solid #dfe6ea;border-radius:16px;padding:24px;min-width:0}
+.labels{color:#5e7080;font-size:12px;margin:20px 0 8px}
+.labels span:last-child,em{margin-left:auto}summary{padding:15px 7px;cursor:pointer;list-style:none;font-family:monospace}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#637987}details[open] summary:after{content:'−'}
+details{border-top:1px solid #e2e9ec}
+details code,details div{padding:0 8px 12px;color:#445c6b}
+details span{display:inline-block;margin:2px 6px 2px 0;font:13px monospace;background:#eaf2f7;padding:6px;border-radius:4px;max-width:100%;overflow-wrap:anywhere}
+i,em{font:14px monospace;color:#627584}em{color:#076859}.bad summary{color:#aa431b}
+ol{padding:0;counter-reset:step;list-style:none}li{position:relative;padding:13px 0 13px 44px;font:600 15px/1.5 monospace;counter-increment:step}
+li:before{content:counter(step);position:absolute;left:0;top:10px;padding:4px 0;width:30px;text-align:center;color:#046857;background:#d8f3eb;border-radius:50%}
+li:not(:last-child):after{content:'';position:absolute;left:14px;top:40px;bottom:-9px;border-left:2px solid #b1dccc}
+aside p{padding:14px;background:#edf6f4;color:#23584f;font-size:14px;border-radius:9px}
+footer{font-size:13px;color:#536b7d;margin:18px 0}
+@media(max-width:760px){section{grid-template-columns:1fr}aside,header{padding:17px}summary{font-size:13px;gap:8px}nav span{display:none}dl{gap:25px}}
+</style>
+<main class="$state">
+<nav><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#102c3e"/><path d="M10 10v8h15v8M10 18v8" stroke="#76e0c4" stroke-width="2" fill="none"/><g fill="#fff"><circle cx="10" cy="10" r="3"/><circle cx="10" cy="26" r="3"/><circle cx="25" cy="26" r="3"/></g></svg>Migration Order Check<span>Laravel 迁移检查 · 空库建表</span></nav>
+<header><div><p>FOREIGN KEY CHECK</p><h1>$status</h1></div>
+<dl><div><dt>迁移文件</dt><dd>$files</dd></div><div><dt>已识别外键</dt><dd>$refs</dd></div><div><dt>检查项异常</dt><dd>$count</dd></div></dl></header>
+$issues
+<section><aside><h2>文件执行顺序</h2>
+<div class="labels"><span>当前</span><span>表名 · 点击查看依赖</span><span>建议位置　</span></div>$rows</aside>
+<aside><h2>$heading</h2><ol>$order</ol><p>$advice</p></aside></section>
+<footer>只读检查 · 按文件名排序，仅分析支持的显式外键写法。L 后的数字表示迁移文件中的行号。</footer>
+</main></html>
